@@ -46,12 +46,9 @@ class _PremiumScreenState extends State<PremiumScreen> {
           ElevatedButton(
             onPressed: () async {
               await prefs.setBool('is_premium', true);
-
-              setState(() {
-                _isPremium = true;
-              });
-
-              Navigator.pop(context);
+             if (!mounted) return; // Add this line
+             setState(() => _isPremium = true);
+Navigator.pop(context);
             },
             child: const Text("Subscribe"),
           ),
