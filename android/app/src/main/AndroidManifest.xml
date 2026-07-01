@@ -1,6 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application
-        android:label="uni_survival_guide"
+        android:label="Uni Survival_Guide"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

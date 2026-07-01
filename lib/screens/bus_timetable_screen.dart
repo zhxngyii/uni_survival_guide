@@ -8,13 +8,20 @@ class BusTimetableScreen extends StatelessWidget {
     return DefaultTabController(
       length: 2,
       child: Scaffold(
-        backgroundColor: const Color(0xFFF5F7FA),
+        backgroundColor: const Color(0xFFF7F3E8),
         appBar: AppBar(
-          title: const Text("Shuttle Bus Timetable", style: TextStyle(fontSize: 18)),
+          title: const Text(
+            "Shuttle Bus Timetable", 
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          ),
           centerTitle: true,
           elevation: 0,
+          backgroundColor: const Color(0xFF2E7D5B),
+          foregroundColor: Colors.white,
           bottom: const TabBar(
             indicatorColor: Colors.white,
+            labelColor: Colors.white,
+            unselectedLabelColor: Colors.white70,
             indicatorWeight: 3,
             tabs: [
               Tab(icon: Icon(Icons.route), text: "Route A (Academic)"),
@@ -65,14 +72,14 @@ class _RouteList extends StatelessWidget {
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
             gradient: const LinearGradient(
-              colors: [Colors.blue, Colors.indigo],
+              colors: [Color(0xFF2E7D5B), Color(0xFFA7C957)],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
             borderRadius: BorderRadius.circular(16),
             boxShadow: [
               BoxShadow(
-                color: Colors.indigo.withValues(alpha: 0.3),
+                color: Color(0xFF2E7D5B).withValues(alpha: 0.25),
                 blurRadius: 10,
                 offset: const Offset(0, 5),
               ),
@@ -103,9 +110,41 @@ class _RouteList extends StatelessWidget {
         // Timeline List of Stops
         Expanded(
           child: ListView.builder(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            itemCount: stops.length,
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+            itemCount: stops.length + 1,
             itemBuilder: (context, index) {
+              if (index == stops.length){
+                return Container(
+                  margin: const EdgeInsets.only(top:4, bottom:16),
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: Colors.amber.withValues(alpha: 0.15),
+                    borderRadius: BorderRadius.circular(18),
+                  ),
+                  child: const Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(
+                        Icons.lightbulb_rounded,
+                        color: Colors.orange,
+                        size: 24,
+                      ),
+                      SizedBox(width: 12),
+                      Expanded(
+                        child: Text(
+                          "Student Tip: Bus stops are usually busier between 7:30-9:00 AM and 4:00-6:00 PM. Arrive a few minutes earlier during peak hours.",
+                          style: TextStyle(
+                            fontSize: 13,
+                            height: 1.4,
+                            color: Colors.black87,
+                          ),
+                        ), 
+                      ),
+                    ],
+                  ),
+                );
+              }
+
               final stop = stops[index];
               final isCurrent = stop["status"] == "current";
               final isPassed = stop["status"] == "passed";
@@ -115,42 +154,71 @@ class _RouteList extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(12),
-                  border: isCurrent ? Border.all(color: Colors.blue, width: 2) : null,
+                  border: isCurrent ? Border.all(color: const Color(0xFF2E7D5B), width: 2) : null,
                   boxShadow: [
                     BoxShadow(color: Colors.black.withValues(alpha: 0.05), blurRadius: 5, offset: const Offset(0, 2)),
                   ],
                 ),
                 child: ListTile(
-                  leading: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(
-                        isPassed ? Icons.check_circle : (isCurrent ? Icons.directions_bus : Icons.radio_button_unchecked),
-                        color: isPassed ? Colors.grey : (isCurrent ? Colors.blue : Colors.indigo),
+                  leading: Icon(
+                        isPassed 
+                          ? Icons.check_circle 
+                          : (isCurrent ? Icons.directions_bus : Icons.radio_button_unchecked),
+                        color: isPassed  
+                            ? Colors.grey 
+                            : (isCurrent ? const Color(0xFF2E7D5B) : Colors.grey),
                       ),
-                    ],
-                  ),
-                  title: Text(
-                    stop["stop"],
-                    style: TextStyle(
-                      fontWeight: isCurrent ? FontWeight.bold : FontWeight.normal,
-                      color: isPassed ? Colors.grey : Colors.black,
-                      decoration: isPassed ? TextDecoration.lineThrough : null,
-                    ),
+                  title: Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          stop["stop"],
+                          style: TextStyle(
+                            fontWeight: isCurrent ? FontWeight.bold : FontWeight.normal,
+                            color: isPassed ? Colors.grey : Colors.black,
+                            decoration: isPassed ? TextDecoration.lineThrough : null,
+                          ),
+                        ),
+                      ),
+                      if (isCurrent)
+                        Container(
+                          margin: const EdgeInsets.only(left: 8),
+                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFF2E7D5B).withValues(alpha: 0.12),
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: const Text(
+                            "CURRENT",
+                            style: TextStyle(
+                              color: Color(0xFF2E7D5B),
+                              fontSize: 10,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                    ],                         
                   ),
                   trailing: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 6,
+                    ),
                     decoration: BoxDecoration(
-                      color: isCurrent ? Colors.blue.withValues(alpha: 0.1) : Colors.grey.withValues(alpha: 0.1),
+                      color: isCurrent
+                        ? const Color(0xFF2E7D5B).withValues(alpha: 0.12)
+                        : Colors.grey.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Text(
                       stop["time"],
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
-                        color: isCurrent ? Colors.blue : Colors.grey[700],
+                        color: isCurrent
+                          ? const Color(0xFF2E7D5B)
+                          : Colors.grey[700],
                       ),
-                    ),
+                    ), 
                   ),
                 ),
               );

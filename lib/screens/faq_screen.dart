@@ -38,20 +38,36 @@ class _FaqScreenState extends State<FaqScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Ask & Find (FAQ)"), elevation: 0),
+      backgroundColor: const Color(0xFFF7F3EB),
+      appBar: AppBar(
+        title: const Text(
+          "Ask & Find (FAQ)",
+          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+        ),
+        centerTitle: true, 
+        elevation: 0,
+        backgroundColor: const Color(0xFF2E7F5B),
+        foregroundColor: Colors.white,
+    ),
       body: Column(
         children: [
           // Search Bar
           Padding(
             padding: const EdgeInsets.all(16),
             child: TextField(
-              onChanged: (value) => _runFilter(value),
               decoration: InputDecoration(
-                hintText: 'e.g. "Where is the library?"',
-                prefixIcon: const Icon(Icons.search),
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                hintText: 'Search FAQs...',
+                prefixIcon: const Icon(
+                  Icons.search_rounded,
+                  color: Color(0xFF2E7D5B),
+                ),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(18),
+                  borderSide: BorderSide.none,
+                ),
                 filled: true,
                 fillColor: Colors.white,
+                contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
               ),
             ),
           ),
@@ -60,16 +76,47 @@ class _FaqScreenState extends State<FaqScreen> {
             child: ListView.builder(
               itemCount: _filteredFaqs.length,
               itemBuilder: (context, index) => Card(
-                margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                elevation: 0,
+                color: Colors.white,
+                margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(18),
+                ),
                 child: ListTile(
-                  title: Text(_filteredFaqs[index]['question']!),
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                  leading: Container(
+                    padding: const EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF2E7D5B).withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: const Icon(
+                      Icons.help_outline_rounded,
+                      color: Color(0xFF2E7D5B),
+                    ),
+                  ),
+                  title: Text(
+                    _filteredFaqs[index]['question']!,
+                    style: const TextStyle(fontWeight: FontWeight.bold),
+                  ),
                   trailing: const Icon(Icons.arrow_forward_ios, size: 16),
                   onTap: () => showDialog(
                     context: context,
                     builder: (_) => AlertDialog(
-                      title: Text(_filteredFaqs[index]['question']!),
-                      content: Text(_filteredFaqs[index]['answer']!),
-                      actions: [TextButton(onPressed: () => Navigator.pop(context), child: const Text("Close"))],
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      title: Text(_filteredFaqs[index]['question']??"FAQ"),
+                      content: Text(_filteredFaqs[index]['answer']??"No answer available."),
+                      actions: [
+                        TextButton(
+                          style: TextButton.styleFrom(
+                            foregroundColor: const Color(0xFF2E7D5B),
+                          ),
+                          onPressed: () => Navigator.pop(context),
+                          child: const Text("Close"),
+                        ),
+                      ],
                     ),
                   ),
                 ),

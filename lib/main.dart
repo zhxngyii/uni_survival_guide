@@ -18,11 +18,19 @@ class UniSurvivalApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Uni Survival Guide',
       theme: ThemeData(
-        primarySwatch: Colors.blue,
-        scaffoldBackgroundColor: Colors.grey[100],
+        useMaterial3: true,
+
+        scaffoldBackgroundColor: const Color(0xFFF7F3E8),
+
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFF2E7D5B),
+        ),
+
         appBarTheme: const AppBarTheme(
-          backgroundColor: Colors.blue,
+          backgroundColor: Color(0xFF2E7D5B),
           foregroundColor: Colors.white,
+          elevation: 0,
+          centerTitle: true,
         ),
       ),
       home: const MainNavigation(),
@@ -68,6 +76,14 @@ class _MainNavigationState extends State<MainNavigation> {
 
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _currentIndex,
+
+        selectedItemColor: const Color(0xFF2E7D5B),
+        unselectedItemColor: Colors.grey,
+
+        backgroundColor: const Color(0xFFFFFBF2),
+        type: BottomNavigationBarType.fixed,
+        elevation: 8,
+
         onTap: (index) {
           setState(() {
             _currentIndex = index;
@@ -75,15 +91,15 @@ class _MainNavigationState extends State<MainNavigation> {
         },
         items: const [
           BottomNavigationBarItem(
-            icon: Icon(Icons.home),
+            icon: Icon(Icons.home_rounded),
             label: 'Home',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.bookmark),
+            icon: Icon(Icons.bookmark_rounded),
             label: 'Saved',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.star),
+            icon: Icon(Icons.workspace_premium_rounded),
             label: 'Premium',
           ),
         ],
